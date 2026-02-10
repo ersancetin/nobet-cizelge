@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Nöbet Çizelgesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+:root {
+  --bg: #f0f4f8;
+  --surface: #ffffff;
+  --surface-alt: #f7f9fc;
+  --primary: #1a6b5a;
+  --primary-light: #e8f5f0;
+  --primary-hover: #145a4b;
+  --accent: #e8913a;
+  --accent-light: #fef3e6;
+  --text: #1a2332;
+  --text-secondary: #5a6a7e;
+  --text-muted: #8a96a8;
+  --border: #e2e8f0;
+  --border-light: #eef2f7;
+  --danger: #dc3545;
+  --danger-light: #fdedef;
+  --success: #28a745;
+  --weekend-bg: #fff8f0;
+  --er-color: #c62828;
+  --er-light: #ffebee;
+  --ward-color: #1565c0;
+  --ward-light: #e3f2fd;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-xs: 6px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+i.ph { vertical-align: -0.125em; }
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+.header-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header {
+  background: linear-gradient(135deg, #1a6b5a 0%, #0d4a3e 100%);
+  color: white;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+.header span { font-size: 0.78rem; opacity: 0.6; }
+.tabs {
+  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: var(--shadow-sm);
+}
+.tab {
+  flex: 1; min-width: max-content; padding: 14px 16px; text-align: center;
+  font-size: 0.82rem; font-weight: 600; color: var(--text-secondary);
+  cursor: pointer; border-bottom: 3px solid transparent;
+  transition: all 0.2s; white-space: nowrap; user-select: none;
+}
+.tab:hover { color: var(--primary); background: var(--primary-light); }
+.tab.active { color: var(--primary); border-bottom-color: var(--primary); background: var(--primary-light); }
+.content { padding: 16px; max-width: 1200px; margin: 0 auto; }
+.panel { display: none; }
+.panel.active { display: block; }
+.card {
+  background: var(--surface); border-radius: var(--radius);
+  box-shadow: var(--shadow-sm); border: 1px solid var(--border-light);
+  margin-bottom: 16px; overflow: hidden;
+}
+.card-header {
+  padding: 16px 20px; border-bottom: 1px solid var(--border-light);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+}
+.card-header h2 { font-size: 1rem; font-weight: 700; }
+.card-body { padding: 16px 20px; }
+.form-row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.form-group { flex: 1; min-width: 120px; }
+.form-group label {
+  display: block; font-size: 0.75rem; font-weight: 600;
+  color: var(--text-secondary); margin-bottom: 6px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+input, select, textarea {
+  width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); font-family: inherit; font-size: 0.9rem;
+  color: var(--text); background: var(--surface);
+  transition: border-color 0.2s, box-shadow 0.2s; outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26,107,90,0.12);
+}
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 18px; border: none; border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; white-space: nowrap; user-select: none;
+}
+.btn-primary { background: var(--primary); color: white; }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-accent { background: var(--accent); color: white; }
+.btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn-outline:hover { background: var(--primary-light); }
+.btn-danger { background: var(--danger); color: white; }
+.btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+.btn-icon {
+  width: 36px; height: 36px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-xs); background: var(--surface-alt);
+  border: 1px solid var(--border); color: var(--text-secondary);
+  cursor: pointer; transition: all 0.15s;
+}
+.btn-icon:hover { background: var(--danger-light); color: var(--danger); border-color: var(--danger); }
+.btn-icon.edit-icon:hover { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+.doctor-table { width: 100%; border-collapse: collapse; }
+.doctor-table th {
+  text-align: left; padding: 10px 12px; font-size: 0.72rem; font-weight: 700;
+  color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em;
+  border-bottom: 2px solid var(--border);
+}
+.doctor-table td {
+  padding: 10px 12px; font-size: 0.85rem;
+  border-bottom: 1px solid var(--border-light); vertical-align: middle;
+}
+.doctor-table tr:hover td { background: var(--surface-alt); }
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 20px;
+  font-size: 0.72rem; font-weight: 600;
+}
+.badge-service { background: var(--ward-light); color: var(--ward-color); }
+.badge-seniority { background: #f3e5f5; color: #6a1b9a; font-family: 'JetBrains Mono', monospace; }
+.badge-er { background: var(--er-light); color: var(--er-color); }
+.badge-active { background: #e8f5e9; color: #2e7d32; }
+.badge-exempt { background: #f5f5f5; color: #9e9e9e; }
+.unit-label {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 700;
+}
+.unit-a { background: #e8f5e9; color: #2e7d32; }
+.unit-b { background: #e3f2fd; color: #1565c0; }
+.unit-c { background: #fff3e0; color: #e65100; }
+.unit-d { background: #fce4ec; color: #c62828; }
+.blocked-dates { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.blocked-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; background: var(--accent-light); color: var(--accent);
+  border-radius: 20px; font-size: 0.72rem; font-weight: 600;
+}
+.blocked-tag .remove-date { cursor: pointer; font-weight: 800; margin-left: 2px; opacity: 0.6; }
+.blocked-tag .remove-date:hover { opacity: 1; }
+.rule-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid var(--border-light);
+}
+.rule-item:last-child { border-bottom: none; }
+.rule-label { flex: 1; font-size: 0.88rem; }
+.rule-input { width: 80px; text-align: center; }
+.month-nav { display: flex; align-items: center; gap: 12px; }
+.month-nav h3 { font-size: 1.1rem; font-weight: 700; min-width: 160px; text-align: center; }
+.calendar-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
+  background: var(--border-light); border-radius: var(--radius);
+  overflow: hidden; border: 1px solid var(--border);
+}
+.cal-header {
+  padding: 10px 4px; text-align: center; font-size: 0.72rem; font-weight: 700;
+  color: var(--text-muted); text-transform: uppercase; background: var(--surface-alt);
+}
+.cal-day {
+  background: var(--surface); padding: 6px 4px; min-height: 100px;
+  position: relative; cursor: pointer; transition: background 0.15s;
+}
+.cal-day:hover { background: var(--surface-alt); }
+.cal-day.weekend { background: var(--weekend-bg); }
+.cal-day.weekend:hover { background: #fff0e0; }
+.cal-day.empty { background: var(--surface-alt); cursor: default; min-height: 40px; }
+.cal-day .day-num { font-size: 0.78rem; font-weight: 700; margin-bottom: 3px; padding-left: 2px; }
+.cal-day.weekend .day-num { color: var(--accent); }
+.cal-day .shift-names { display: flex; flex-direction: column; gap: 1px; }
+.shift-tag {
+  font-size: 0.62rem; padding: 1px 5px; border-radius: 3px;
+  font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.shift-tag.er { background: var(--er-light); color: var(--er-color); }
+.shift-tag.ward { background: var(--ward-light); color: var(--ward-color); }
+.shift-tag.manual { background: #fff9c4; color: #f57f17; }
+.shift-section-label {
+  font-size: 0.5rem; font-weight: 800; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.05em; padding: 2px 2px 0; margin-top: 1px;
+}
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px;
+}
+.stat-card {
+  padding: 16px; background: var(--surface-alt);
+  border-radius: var(--radius-sm); border: 1px solid var(--border-light);
+}
+.stat-card .name { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+.stat-card .count { font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 700; color: var(--primary); }
+.stat-card .detail { font-size: 0.78rem; color: var(--text-secondary); margin-top: 4px; }
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  z-index: 200; align-items: center; justify-content: center; padding: 16px;
+}
+.modal-overlay.show { display: flex; }
+.modal {
+  background: var(--surface); border-radius: var(--radius); width: 100%;
+  max-width: 520px; max-height: 85dvh; overflow-y: auto; box-shadow: var(--shadow-lg);
+}
+.modal-header {
+  padding: 20px 24px; border-bottom: 1px solid var(--border-light);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-header h3 { font-size: 1rem; font-weight: 700; }
+.modal-close {
+  width: 32px; height: 32px; border: none; background: var(--surface-alt);
+  border-radius: var(--radius-xs); cursor: pointer; font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center; color: var(--text-secondary);
+}
+.modal-close:hover { background: var(--danger-light); color: var(--danger); }
+.modal-body { padding: 20px 24px; }
+.modal-footer {
+  padding: 16px 24px; border-top: 1px solid var(--border-light);
+  display: flex; gap: 8px; justify-content: flex-end;
+}
+.disclaimer {
+  text-align: center;
+  padding: 16px 24px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-light);
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.disclaimer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.disclaimer a:hover { text-decoration: underline; }
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--text); color: white; padding: 12px 24px;
+  border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600;
+  z-index: 300; transition: transform 0.3s ease; white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+.empty-state { text-align: center; padding: 48px 24px; color: var(--text-muted); }
+.empty-state .icon { font-size: 2.5rem; margin-bottom: 12px; }
+.data-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.day-detail-list { list-style: none; }
+.day-detail-list li {
+  padding: 8px 0; border-bottom: 1px solid var(--border-light);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.day-detail-list li:last-child { border-bottom: none; }
+.section-title {
+  font-size: 0.75rem; font-weight: 700; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin: 16px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border-light);
+}
+.section-title:first-child { margin-top: 0; }
+.info-box {
+  padding: 12px 16px; border-radius: var(--radius-sm); font-size: 0.85rem; margin-bottom: 12px;
+}
+.info-box.info { background: #e3f2fd; color: #1565c0; }
+.unit-summary {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px;
+}
+.unit-summary-card {
+  padding: 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); text-align: center;
+}
+.unit-summary-card .label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+.unit-summary-card .value { font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 700; }
+@media (max-width: 768px) {
+  .content { padding: 12px; }
+  .card-body { padding: 12px 16px; }
+  .card-header { padding: 12px 16px; }
+  .form-group { min-width: 100%; }
+  .cal-day { min-height: 80px; padding: 4px 2px; }
+  .cal-day .day-num { font-size: 0.7rem; }
+  .shift-tag { font-size: 0.55rem; padding: 1px 3px; }
+  .shift-section-label { font-size: 0.45rem; }
+  .doctor-table { font-size: 0.8rem; }
+  .doctor-table th, .doctor-table td { padding: 8px 6px; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .hide-mobile { display: none; }
+  .calendar-grid { gap: 1px; }
+  .btn { padding: 8px 14px; font-size: 0.8rem; }
+}
+@media (max-width: 480px) {
+  .cal-day { min-height: 64px; }
+  .shift-tag { font-size: 0.5rem; }
+  .header h1 { font-size: 1rem; }
+  .header span { display: none; }
+}
+@media print {
+  .header-wrap, .no-print, .disclaimer { display: none !important; }
+  .panel { display: block !important; }
+  .panel:not(#panel-calendar) { display: none !important; }
+  #panel-calendar { display: block !important; }
+  .content { padding: 0; max-width: 100%; }
+  .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+  body { background: white; }
+}
+</style>
+</head>
+<body>
+
+<div class="header-wrap">
+<div class="header">
+  <h1><i class="ph ph-stethoscope" style="font-size:1.2rem;vertical-align:-2px"></i> Nöbet Çizelgesi</h1>
+  <span>2 Acilci + 4 Servisçi</span>
+</div>
+<div class="tabs">
+  <div class="tab active" data-tab="doctors"><i class="ph ph-users"></i> Doktorlar</div>
+  <div class="tab" data-tab="schedule"><i class="ph ph-gear"></i> Oluştur</div>
+  <div class="tab" data-tab="calendar"><i class="ph ph-calendar"></i> Takvim</div>
+  <div class="tab" data-tab="stats"><i class="ph ph-chart-bar"></i> İstatistik</div>
+</div>
+</div>
+
+<div class="content">
+
+  <!-- DOCTORS -->
+  <div class="panel active" id="panel-doctors">
+    <div class="card">
+      <div class="card-header"><h2>Birim Yapısı</h2></div>
+      <div class="card-body">
+        <div class="unit-summary">
+          <div class="unit-summary-card" style="background:#e8f5e9">
+            <div class="label" style="color:#2e7d32">Birim A</div>
+            <div class="value" id="unit-a-count" style="color:#2e7d32">0</div>
+            <div style="font-size:0.72rem;color:#2e7d32">Servis 1-2</div>
+          </div>
+          <div class="unit-summary-card" style="background:#e3f2fd">
+            <div class="label" style="color:#1565c0">Birim B</div>
+            <div class="value" id="unit-b-count" style="color:#1565c0">0</div>
+            <div style="font-size:0.72rem;color:#1565c0">Servis 3-4</div>
+          </div>
+          <div class="unit-summary-card" style="background:#fff3e0">
+            <div class="label" style="color:#e65100">Birim C</div>
+            <div class="value" id="unit-c-count" style="color:#e65100">0</div>
+            <div style="font-size:0.72rem;color:#e65100">Servis 5-6</div>
+          </div>
+          <div class="unit-summary-card" style="background:#fce4ec">
+            <div class="label" style="color:#c62828">Birim D</div>
+            <div class="value" id="unit-d-count" style="color:#c62828">0</div>
+            <div style="font-size:0.72rem;color:#c62828">Servis 7-8</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Doktor Ekle</h2></div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group" style="flex:2">
+            <label>Ad Soyad</label>
+            <input type="text" id="doc-name" placeholder="Dr. Ad Soyad">
+          </div>
+          <div class="form-group">
+            <label>Servis</label>
+            <select id="doc-service">
+              <option value="1">Servis 1 (Birim A)</option>
+              <option value="2">Servis 2 (Birim A)</option>
+              <option value="3">Servis 3 (Birim B)</option>
+              <option value="4">Servis 4 (Birim B)</option>
+              <option value="5">Servis 5 (Birim C)</option>
+              <option value="6">Servis 6 (Birim C)</option>
+              <option value="7">Servis 7 (Birim D)</option>
+              <option value="8">Servis 8 (Birim D)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Kıdem (Ay)</label>
+            <input type="number" id="doc-seniority" value="12" min="1" max="60" placeholder="Ay">
+          </div>
+          <div class="form-group">
+            <label>Durum</label>
+            <select id="doc-status">
+              <option value="active">Aktif</option>
+              <option value="exempt">Muaf</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end">
+            <button class="btn btn-primary" onclick="addDoctor()">+ Ekle</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Doktor Listesi <span id="doctor-count" style="font-weight:400;color:var(--text-muted);font-size:0.85rem"></span></h2>
+        <div class="data-actions no-print">
+          <button class="btn btn-accent btn-sm" onclick="loadMock()"><i class="ph ph-flask"></i> Demo Veri</button>
+          <button class="btn btn-danger btn-sm" onclick="clearAll()"><i class="ph ph-trash"></i> Tümünü Sil</button>
+          <button class="btn btn-outline btn-sm" onclick="exportDoctorsJSON()"><i class="ph ph-download-simple"></i> Doktorları İndir</button>
+          <button class="btn btn-outline btn-sm" onclick="exportAllJSON()"><i class="ph ph-download-simple"></i> Tümünü İndir</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('import-file').click()"><i class="ph ph-upload-simple"></i> İçe Aktar</button>
+          <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+        </div>
+      </div>
+      <div class="card-body" style="padding:0;overflow-x:auto">
+        <table class="doctor-table">
+          <thead>
+            <tr>
+              <th>Ad Soyad</th>
+              <th>Servis / Birim</th>
+              <th>Kıdem</th>
+              <th>Acilci</th>
+              <th>Durum</th>
+              <th class="hide-mobile">Müsaitlik</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="doctor-list"></tbody>
+        </table>
+        <div id="no-doctors" class="empty-state">
+          <div class="icon"><i class="ph ph-user-plus" style="font-size:2.5rem"></i></div>
+          <p>Henüz doktor eklenmedi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="panel" id="panel-schedule">
+    <div class="card">
+      <div class="card-header"><h2>Ay Seçimi</h2></div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group"><label>Ay</label><select id="sched-month"></select></div>
+          <div class="form-group"><label>Yıl</label><select id="sched-year"></select></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Kurallar</h2></div>
+      <div class="card-body">
+        <div class="info-box info">
+          Her gün <strong>2 acilci</strong> + <strong>4 servisçi</strong> (her birimden 1) = <strong>6 nöbetçi</strong>
+        </div>
+        <div class="rule-item">
+          <span class="rule-label">İki nöbet arası minimum gün</span>
+          <input type="number" class="rule-input" id="rule-min-gap" value="2" min="1" max="10">
+        </div>
+        <div class="rule-item">
+          <span class="rule-label">Acilci olabilmek için min. kıdem (ay)</span>
+          <input type="number" class="rule-input" id="rule-er-min" value="6" min="1" max="60">
+        </div>
+        <div class="rule-item">
+          <span class="rule-label">Kıdemli hafta içi nöbet tutsun</span>
+          <select class="rule-input" id="rule-senior-pref" style="width:100px">
+            <option value="yes">Evet</option>
+            <option value="no">Hayır</option>
+          </select>
+        </div>
+        <div class="rule-item">
+          <span class="rule-label">Kıdemli eşiği (ay, bu ve üstü)</span>
+          <input type="number" class="rule-input" id="rule-senior-threshold" value="24" min="1" max="60">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Müsait Olmayan Tarihler</h2></div>
+      <div class="card-body">
+        <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:12px">Doğum günü, özel plan vb.</p>
+        <div class="form-row">
+          <div class="form-group"><label>Doktor</label><select id="block-doctor"></select></div>
+          <div class="form-group"><label>Tarih</label><input type="date" id="block-date"></div>
+          <div class="form-group"><label>Sebep</label><input type="text" id="block-reason" placeholder="Opsiyonel"></div>
+          <div class="form-group" style="display:flex;align-items:flex-end">
+            <button class="btn btn-accent btn-sm" onclick="addBlocked()">+ Ekle</button>
+          </div>
+        </div>
+        <div id="blocked-summary" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2><i class="ph ph-push-pin"></i> Ön Atamalar</h2></div>
+      <div class="card-body">
+        <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:12px">
+          "Ben bu günü alıyorum" diyen doktorları buradan sabitleyin. Algoritma bu atamaları koruyup kalanı doldurur.
+        </p>
+        <div class="form-row">
+          <div class="form-group"><label>Doktor</label><select id="pre-doctor"></select></div>
+          <div class="form-group"><label>Tarih</label><input type="date" id="pre-date"></div>
+          <div class="form-group">
+            <label>Görev</label>
+            <select id="pre-role">
+              <option value="er">Acilci</option>
+              <option value="ward">Servisçi (kendi birimi)</option>
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;align-items:flex-end">
+            <button class="btn btn-primary btn-sm" onclick="addPreAssign()"><i class="ph ph-push-pin"></i> Sabitle</button>
+          </div>
+        </div>
+        <div id="pre-assign-list" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;padding:24px 0">
+      <button class="btn btn-primary" style="padding:14px 40px;font-size:1rem" onclick="generate()">
+        <i class="ph ph-play-circle"></i> Nöbet Çizelgesi Oluştur
+      </button>
+      <p style="font-size:0.78rem;color:var(--text-muted);margin-top:8px">Ön atamalar korunur, kalan slotlar adil şekilde dağıtılır</p>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="panel" id="panel-calendar">
+    <div class="card">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px;flex-wrap:wrap">
+          <div class="month-nav">
+            <button class="btn btn-outline btn-sm" onclick="prevMonth()"><i class="ph ph-caret-left"></i></button>
+            <h3 id="cal-title">—</h3>
+            <button class="btn btn-outline btn-sm" onclick="nextMonth()"><i class="ph ph-caret-right"></i></button>
+          </div>
+          <div class="data-actions no-print">
+            <button class="btn btn-outline btn-sm" onclick="window.print()"><i class="ph ph-printer"></i> PDF / Yazdır</button>
+            <button class="btn btn-outline btn-sm" onclick="exportMonthJSON()"><i class="ph ph-download-simple"></i> Aylık Çizelge</button>
+            <button class="btn btn-outline btn-sm" onclick="exportAllJSON()"><i class="ph ph-download-simple"></i> Tüm Veri</button>
+          </div>
+        </div>
+      </div>
+      <div class="card-body" style="padding:8px;overflow-x:auto">
+        <div class="calendar-grid" id="cal-grid"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-body" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:0.8rem">
+        <span><span class="shift-tag er" style="display:inline">Ad</span> Acilci</span>
+        <span><span class="shift-tag ward" style="display:inline">Ad</span> Servisçi</span>
+        <span style="color:var(--accent)">■</span> Hafta sonu
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="panel" id="panel-stats">
+    <div class="card">
+      <div class="card-header">
+        <h2>Nöbet İstatistikleri</h2>
+        <span id="stats-label" style="font-size:0.85rem;color:var(--text-secondary)"></span>
+      </div>
+      <div class="card-body">
+        <div class="stats-grid" id="stats-grid">
+          <div class="empty-state"><div class="icon"><i class="ph ph-chart-bar" style="font-size:2.5rem"></i></div><p>Önce çizelge oluşturun.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY MODAL -->
+<div class="modal-overlay" id="day-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="dm-title">—</h3>
+      <button class="modal-close" onclick="closeModal('day-modal')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body" id="dm-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('day-modal')">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Doktor Düzenle</h3>
+      <button class="modal-close" onclick="closeModal('edit-modal')"><i class="ph ph-x"></i></button>
+    </div>
+    <div class="modal-body" id="em-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('edit-modal')">İptal</button>
+      <button class="btn btn-primary btn-sm" id="em-save">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<div class="disclaimer">
+  <i class="ph ph-info"></i>
+  Bu uygulama demo amaçlı geliştirilmiştir. Geliştirme önerileri için lütfen iletişime geçin.
+  <a href="https://linkedin.com/in/ersan-cetin" target="_blank" rel="noopener"><i class="ph ph-linkedin-logo"></i> Ersan Çetin</a>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== STATE =====
+let doctors = [];
+let schedule = {};
+let preAssigns = []; // [{name, date, role:'er'|'ward'}]
+let calM, calY;
+
+const MO = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const DA = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];
+const DN = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const UNITS = {
+  A: { s: [1,2], label: 'Birim A (S1-2)', c: '#2e7d32' },
+  B: { s: [3,4], label: 'Birim B (S3-4)', c: '#1565c0' },
+  C: { s: [5,6], label: 'Birim C (S5-6)', c: '#e65100' },
+  D: { s: [7,8], label: 'Birim D (S7-8)', c: '#c62828' }
+};
+
+const getUnit = sv => { for(const[k,v] of Object.entries(UNITS)) if(v.s.includes(+sv)) return k; return null; };
+const fmtDate = (y,m,d) => `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const shortName = n => { const p=n.replace(/^Dr\.?\s*/i,'').trim().split(/\s+/); return p.length<=1?n:p[0][0]+'.'+p.slice(1).join(' '); };
+
+function init() {
+  // Clear stale localStorage from previous versions
+  if(localStorage.getItem('nb_ver')!=='3'){
+    localStorage.removeItem('nb_docs');
+    localStorage.removeItem('nb_sched');
+    localStorage.removeItem('nb_pre');
+    localStorage.setItem('nb_ver','3');
+  }
+  load();
+
+  const now = new Date();
+  calM = now.getMonth(); calY = now.getFullYear();
+  // month/year selects
+  const ms = document.getElementById('sched-month'), ys = document.getElementById('sched-year');
+  MO.forEach((m,i) => ms.innerHTML += `<option value="${i}" ${i===now.getMonth()?'selected':''}>${m}</option>`);
+  for(let y=now.getFullYear();y<=now.getFullYear()+2;y++) ys.innerHTML += `<option value="${y}">${y}</option>`;
+
+  render();
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('panel-'+tab.dataset.tab).classList.add('active');
+      if(tab.dataset.tab==='calendar') renderCal();
+      if(tab.dataset.tab==='stats') renderStats();
+    });
+  });
+  document.getElementById('doc-name').addEventListener('keydown',e=>{if(e.key==='Enter')addDoctor()});
+  document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o){closeModal('day-modal');closeModal('edit-modal')}}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal('day-modal');closeModal('edit-modal')}});
+}
+
+function save(){localStorage.setItem('nb_docs',JSON.stringify(doctors));localStorage.setItem('nb_sched',JSON.stringify(schedule));localStorage.setItem('nb_pre',JSON.stringify(preAssigns))}
+function load(){try{const d=localStorage.getItem('nb_docs'),s=localStorage.getItem('nb_sched'),p=localStorage.getItem('nb_pre');if(d)doctors=JSON.parse(d);if(s)schedule=JSON.parse(s);if(p)preAssigns=JSON.parse(p)}catch(e){}}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+
+function render(){renderDocs();renderBlockSel();renderBlockSummary();renderPreSel();renderPreList();updateUnits();renderCal()}
+
+function updateUnits(){
+  const a=doctors.filter(d=>d.status==='active');
+  ['A','B','C','D'].forEach(u=>{
+    document.getElementById('unit-'+u.toLowerCase()+'-count').textContent=a.filter(d=>getUnit(d.service)===u).length;
+  });
+}
+
+// ===== DOCTORS =====
+function addDoctor(){
+  const name=document.getElementById('doc-name').value.trim();
+  const service=parseInt(document.getElementById('doc-service').value);
+  const seniority=parseInt(document.getElementById('doc-seniority').value)||12;
+  const status=document.getElementById('doc-status').value;
+  if(!name)return toast('İsim girin');
+  if(doctors.some(d=>d.name.toLowerCase()===name.toLowerCase()))return toast('Zaten mevcut');
+  doctors.push({name,service,seniority,status,blocked:[]});
+  sortDocs();save();document.getElementById('doc-name').value='';render();toast(name+' eklendi');
+}
+function sortDocs(){doctors.sort((a,b)=>{const ua=getUnit(a.service),ub=getUnit(b.service);if(ua!==ub)return ua.localeCompare(ub);if(a.service!==b.service)return a.service-b.service;return b.seniority-a.seniority})}
+function removeDoc(i){if(!confirm(doctors[i].name+' silinsin mi?'))return;doctors.splice(i,1);save();render()}
+
+function editDoc(i){
+  const d=doctors[i],b=document.getElementById('em-body');
+  b.innerHTML=`
+    <div class="form-group" style="margin-bottom:12px"><label>Ad Soyad</label><input type="text" id="e-name" value="${d.name}"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Servis</label><select id="e-service">${[1,2,3,4,5,6,7,8].map(s=>`<option value="${s}" ${s===d.service?'selected':''}>Servis ${s}</option>`).join('')}</select></div>
+      <div class="form-group"><label>Kıdem (Ay)</label><input type="number" id="e-sen" value="${d.seniority}" min="1" max="60"></div>
+    </div>
+    <div class="form-group" style="margin-bottom:12px"><label>Durum</label><select id="e-status"><option value="active" ${d.status==='active'?'selected':''}>Aktif</option><option value="exempt" ${d.status==='exempt'?'selected':''}>Muaf</option></select></div>
+    <div class="form-group"><label>Müsait Olmayan Tarihler</label><div class="blocked-dates">${(d.blocked||[]).map((bd,j)=>`<span class="blocked-tag">${bd.date}${bd.reason?' · '+bd.reason:''}<span class="remove-date" onclick="rmBlkEdit(${i},${j})"><i class="ph ph-x"></i></span></span>`).join('')}${(!d.blocked||!d.blocked.length)?'<span style="color:var(--text-muted);font-size:0.8rem">Yok</span>':''}</div></div>`;
+  document.getElementById('em-save').onclick=()=>{
+    d.name=document.getElementById('e-name').value.trim()||d.name;
+    d.service=parseInt(document.getElementById('e-service').value);
+    d.seniority=parseInt(document.getElementById('e-sen').value)||d.seniority;
+    d.status=document.getElementById('e-status').value;
+    sortDocs();save();render();closeModal('edit-modal');toast('Güncellendi');
+  };
+  document.getElementById('edit-modal').classList.add('show');
+}
+function rmBlkEdit(di,bi){doctors[di].blocked.splice(bi,1);save();editDoc(di)}
+
+function renderDocs(){
+  const tb=document.getElementById('doctor-list'),nd=document.getElementById('no-doctors');
+  const ac=doctors.filter(d=>d.status==='active').length;
+  document.getElementById('doctor-count').textContent=`(${doctors.length} doktor, ${ac} aktif)`;
+  if(!doctors.length){tb.innerHTML='';nd.style.display='';return}
+  nd.style.display='none';
+  const erMin=parseInt(document.getElementById('rule-er-min')?.value)||6;
+  tb.innerHTML=doctors.map((d,i)=>{
+    const u=getUnit(d.service),canER=d.seniority>=erMin&&d.status==='active';
+    return `<tr>
+      <td style="font-weight:600">${d.name}</td>
+      <td><span class="badge badge-service">S${d.service}</span> <span class="unit-label unit-${u.toLowerCase()}">${u}</span></td>
+      <td><span class="badge badge-seniority">${d.seniority} ay</span></td>
+      <td>${canER?'<span class="badge badge-er"><i class="ph ph-check"></i> Acilci</span>':'<span style="color:var(--text-muted)">—</span>'}</td>
+      <td><span class="badge ${d.status==='active'?'badge-active':'badge-exempt'}">${d.status==='active'?'Aktif':'Muaf'}</span></td>
+      <td class="hide-mobile"><div class="blocked-dates">${(d.blocked||[]).slice(0,2).map(b=>`<span class="blocked-tag">${b.date}</span>`).join('')}${(d.blocked||[]).length>2?`<span class="blocked-tag">+${d.blocked.length-2}</span>`:''}</div></td>
+      <td style="white-space:nowrap">
+        <button class="btn-icon edit-icon" onclick="editDoc(${i})" title="Düzenle"><i class="ph ph-pencil-simple"></i></button>
+        <button class="btn-icon" onclick="removeDoc(${i})" title="Sil"><i class="ph ph-x"></i></button>
+      </td>
+    </tr>`}).join('');
+}
+
+// ===== BLOCKED =====
+function renderBlockSel(){
+  document.getElementById('block-doctor').innerHTML=doctors.filter(d=>d.status==='active').map(d=>`<option value="${d.name}">${d.name} (S${d.service})</option>`).join('');
+}
+function addBlocked(){
+  const name=document.getElementById('block-doctor').value,date=document.getElementById('block-date').value,reason=document.getElementById('block-reason').value.trim();
+  if(!name||!date)return toast('Doktor ve tarih seçin');
+  const doc=doctors.find(d=>d.name===name);if(!doc)return;
+  if(!doc.blocked)doc.blocked=[];
+  if(doc.blocked.some(b=>b.date===date))return toast('Zaten ekli');
+  doc.blocked.push({date,reason});doc.blocked.sort((a,b)=>a.date.localeCompare(b.date));
+  save();document.getElementById('block-date').value='';document.getElementById('block-reason').value='';
+  renderBlockSummary();renderDocs();toast('Eklendi');
+}
+function renderBlockSummary(){
+  const c=document.getElementById('blocked-summary'),all=[];
+  doctors.forEach(d=>(d.blocked||[]).forEach(b=>all.push({name:d.name,...b})));
+  if(!all.length){c.innerHTML='<p style="color:var(--text-muted);font-size:0.85rem">Henüz müsait olmayan tarih yok.</p>';return}
+  all.sort((a,b)=>a.date.localeCompare(b.date));
+  c.innerHTML=`<div class="blocked-dates">${all.map(b=>`<span class="blocked-tag">${b.name} · ${b.date}${b.reason?' · '+b.reason:''}</span>`).join('')}</div>`;
+}
+
+// ===== PRE-ASSIGNMENTS =====
+function renderPreSel(){
+  document.getElementById('pre-doctor').innerHTML=doctors.filter(d=>d.status==='active').map(d=>`<option value="${d.name}">${d.name} (S${d.service})</option>`).join('');
+}
+function addPreAssign(){
+  const name=document.getElementById('pre-doctor').value;
+  const date=document.getElementById('pre-date').value;
+  const role=document.getElementById('pre-role').value;
+  if(!name||!date)return toast('Doktor ve tarih seçin');
+  const doc=doctors.find(d=>d.name===name);
+  if(!doc)return;
+  if(role==='er'){
+    const erMin=+document.getElementById('rule-er-min')?.value||6;
+    if(doc.seniority<erMin)return toast(doc.name+' acilci olamaz (kıdem yetersiz)');
+  }
+  if(preAssigns.some(p=>p.name===name&&p.date===date))return toast('Bu atama zaten var');
+  // Check: max 2 ER per day
+  if(role==='er'&&preAssigns.filter(p=>p.date===date&&p.role==='er').length>=2)return toast('Bu gün için zaten 2 acilci atanmış');
+  // Check: max 1 ward per unit per day
+  if(role==='ward'){
+    const unit=getUnit(doc.service);
+    if(preAssigns.some(p=>p.date===date&&p.role==='ward'&&getUnit(doctors.find(d=>d.name===p.name)?.service)===unit))
+      return toast('Bu birimden zaten atama var');
+  }
+  preAssigns.push({name,date,role});
+  preAssigns.sort((a,b)=>a.date.localeCompare(b.date)||a.name.localeCompare(b.name));
+  save();document.getElementById('pre-date').value='';renderPreList();toast(name+' sabitlendi');
+}
+function removePreAssign(i){preAssigns.splice(i,1);save();renderPreList()}
+function renderPreList(){
+  const c=document.getElementById('pre-assign-list');
+  if(!preAssigns.length){c.innerHTML='<p style="color:var(--text-muted);font-size:0.85rem">Henüz ön atama yok.</p>';return}
+  c.innerHTML=`<div class="blocked-dates">${preAssigns.map((p,i)=>{
+    const doc=doctors.find(d=>d.name===p.name);
+    const unit=doc?getUnit(doc.service):'?';
+    const roleLabel=p.role==='er'?'Acilci':'Servis '+unit;
+    const d=new Date(p.date);
+    const dayLabel=d.getDate()+' '+MO[d.getMonth()];
+    return `<span class="blocked-tag" style="background:${p.role==='er'?'var(--er-light)':'var(--ward-light)'};color:${p.role==='er'?'var(--er-color)':'var(--ward-color)'}">
+      <i class="ph ph-push-pin"></i> ${p.name} · ${dayLabel} · ${roleLabel}
+      <span class="remove-date" onclick="removePreAssign(${i})"><i class="ph ph-x"></i></span></span>`;
+  }).join('')}</div>`;
+}
+
+// ===== GENERATE =====
+function generate(){
+  const month=+document.getElementById('sched-month').value;
+  const year=+document.getElementById('sched-year').value;
+  const minGap=+document.getElementById('rule-min-gap').value||2;
+  const erMin=+document.getElementById('rule-er-min').value||6;
+  const senPref=document.getElementById('rule-senior-pref').value==='yes';
+  const senThr=+document.getElementById('rule-senior-threshold').value||24;
+
+  const active=doctors.filter(d=>d.status==='active');
+  const erPool=active.filter(d=>d.seniority>=erMin);
+
+  for(const[k,v]of Object.entries(UNITS)){
+    if(!active.some(d=>getUnit(d.service)===k))return toast(v.label+' için doktor yok!');
+  }
+  if(erPool.length<2)return toast('En az 2 acilci uygun doktor gerekli!');
+
+  const days=new Date(year,month+1,0).getDate();
+  const cnt={},erCnt={},wCnt={},last={};
+  active.forEach(d=>{cnt[d.name]=0;erCnt[d.name]=0;wCnt[d.name]=0;last[d.name]=-999});
+
+  // Cross-month: check previous month's last days to respect minGap
+  for(let g=minGap;g>=1;g--){
+    const prevDate=new Date(year,month,1);
+    prevDate.setDate(prevDate.getDate()-g);
+    const pds=fmtDate(prevDate.getFullYear(),prevDate.getMonth(),prevDate.getDate());
+    const pd=schedule[pds];
+    if(pd){
+      const allNames=[...(pd.er||[]),...Object.values(pd.ward||{}).filter(Boolean),...(pd.manual||[])];
+      allNames.forEach(n=>{if(last[n]!==undefined){const dayVal=-(g);if(dayVal>last[n])last[n]=dayVal}});
+    }
+  }
+
+  // Phase 1: Place pre-assignments
+  const daySlots={};
+  for(let day=1;day<=days;day++){
+    daySlots[day]={er:[],ward:{}};
+  }
+
+  // Filter pre-assignments for this month
+  const monthPre=preAssigns.filter(p=>{
+    const d=new Date(p.date);
+    return d.getMonth()===month&&d.getFullYear()===year;
+  });
+
+  monthPre.forEach(p=>{
+    const d=new Date(p.date);
+    const day=d.getDate();
+    const doc=doctors.find(dd=>dd.name===p.name);
+    if(!doc||doc.status!=='active')return;
+    if(p.role==='er'&&daySlots[day].er.length<2){
+      daySlots[day].er.push(p.name);
+      cnt[p.name]++;erCnt[p.name]++;last[p.name]=day;
+    }else if(p.role==='ward'){
+      const unit=getUnit(doc.service);
+      if(!daySlots[day].ward[unit]){
+        daySlots[day].ward[unit]=p.name;
+        cnt[p.name]++;wCnt[p.name]++;last[p.name]=day;
+      }
+    }
+  });
+
+  // Phase 2: Fill remaining slots with fairness
+  // Calculate caps
+  const totalSlots=days*6;
+  const maxShifts=Math.ceil(totalSlots/active.length); // tight cap: ideal rounded up
+  // Per-unit ward caps
+  const unitMax={};
+  for(const uk of['A','B','C','D']){
+    const unitActive=active.filter(d=>getUnit(d.service)===uk).length;
+    unitMax[uk]=Math.ceil(days/unitActive);
+  }
+  // ER cap
+  const erMax=Math.ceil((days*2)/erPool.length);
+
+  for(let day=1;day<=days;day++){
+    const ds=fmtDate(year,month,day);
+    const dow=new Date(year,month,day).getDay();
+    const isWE=dow===0||dow===6;
+    const sl=daySlots[day];
+
+    const blocked=new Set();
+    active.forEach(d=>(d.blocked||[]).forEach(b=>{if(b.date===ds)blocked.add(d.name)}));
+
+    const avail=doc=>!blocked.has(doc.name)&&(day-last[doc.name])>minGap&&cnt[doc.name]<maxShifts;
+    const availR=doc=>!blocked.has(doc.name)&&cnt[doc.name]<maxShifts;
+
+    // ER: fill up to 2
+    const erNeeded=2-sl.er.length;
+    if(erNeeded>0){
+      const erUsed=new Set(sl.er);
+      let erE=erPool.filter(d=>avail(d)&&!erUsed.has(d.name)&&erCnt[d.name]<erMax);
+      // Fairness: primary sort by total count, then ER count
+      if(senPref){
+        erE.sort(isWE
+          ?(a,b)=>cnt[a.name]-cnt[b.name]||erCnt[a.name]-erCnt[b.name]||a.seniority-b.seniority
+          :(a,b)=>cnt[a.name]-cnt[b.name]||erCnt[a.name]-erCnt[b.name]||b.seniority-a.seniority);
+      }else{
+        erE.sort((a,b)=>cnt[a.name]-cnt[b.name]||erCnt[a.name]-erCnt[b.name]||Math.random()-0.5);
+      }
+      let erA=erE.slice(0,erNeeded);
+      // Relax gap but keep cap
+      if(erA.length<erNeeded){
+        const rx=erPool.filter(d=>availR(d)&&!erUsed.has(d.name)&&!erA.includes(d)&&erCnt[d.name]<erMax)
+          .sort((a,b)=>cnt[a.name]-cnt[b.name]);
+        erA=[...erA,...rx.slice(0,erNeeded-erA.length)];
+      }
+      // Last resort: drop all caps
+      if(erA.length<erNeeded){
+        const rx2=erPool.filter(d=>!blocked.has(d.name)&&!erUsed.has(d.name)&&!erA.includes(d))
+          .sort((a,b)=>cnt[a.name]-cnt[b.name]);
+        erA=[...erA,...rx2.slice(0,erNeeded-erA.length)];
+      }
+      erA.forEach(d=>{sl.er.push(d.name);cnt[d.name]++;erCnt[d.name]++;last[d.name]=day});
+    }
+
+    // WARD: 1 per unit
+    const allAssigned=new Set([...sl.er,...Object.values(sl.ward).filter(Boolean)]);
+    for(const uk of['A','B','C','D']){
+      if(sl.ward[uk])continue;
+      const pool=active.filter(d=>getUnit(d.service)===uk&&!allAssigned.has(d.name));
+      let el=pool.filter(d=>avail(d)&&wCnt[d.name]<unitMax[uk]);
+      if(senPref){
+        el.sort(isWE
+          ?(a,b)=>cnt[a.name]-cnt[b.name]||wCnt[a.name]-wCnt[b.name]||a.seniority-b.seniority
+          :(a,b)=>cnt[a.name]-cnt[b.name]||wCnt[a.name]-wCnt[b.name]||b.seniority-a.seniority);
+      }else{
+        el.sort((a,b)=>cnt[a.name]-cnt[b.name]||wCnt[a.name]-wCnt[b.name]||Math.random()-0.5);
+      }
+      let pick=el[0];
+      if(!pick){const rx=pool.filter(availR).sort((a,b)=>cnt[a.name]-cnt[b.name]);pick=rx[0]}
+      if(!pick){const rx2=pool.filter(d=>!blocked.has(d.name)).sort((a,b)=>cnt[a.name]-cnt[b.name]);pick=rx2[0]}
+      if(pick){sl.ward[uk]=pick.name;cnt[pick.name]++;wCnt[pick.name]++;last[pick.name]=day;allAssigned.add(pick.name)}
+      else{sl.ward[uk]=null}
+    }
+
+    schedule[ds]={er:sl.er,ward:sl.ward,manual:[]};
+  }
+
+  save();calM=month;calY=year;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelector('[data-tab="calendar"]').classList.add('active');
+  document.getElementById('panel-calendar').classList.add('active');
+  renderCal();toast('Çizelge oluşturuldu!');
+}
+
+// ===== CALENDAR =====
+function renderCal(){
+  const g=document.getElementById('cal-grid');
+  document.getElementById('cal-title').textContent=MO[calM]+' '+calY;
+  const days=new Date(calY,calM+1,0).getDate();
+  let fd=new Date(calY,calM,1).getDay();fd=fd===0?6:fd-1;
+  let h=DA.map(d=>`<div class="cal-header">${d}</div>`).join('');
+  for(let i=0;i<fd;i++)h+=`<div class="cal-day empty"></div>`;
+
+  for(let day=1;day<=days;day++){
+    const ds=fmtDate(calY,calM,day);
+    const dow=new Date(calY,calM,day).getDay();
+    const isWE=dow===0||dow===6;
+    const dd=schedule[ds];
+    let sh='';
+    if(dd){
+      if(dd.er&&dd.er.length){
+        sh+=`<div class="shift-section-label">ACİL</div>`;
+        dd.er.forEach(n=>sh+=`<div class="shift-tag er">${shortName(n)}</div>`);
+      }
+      const wn=Object.entries(dd.ward||{}).filter(([k,v])=>v);
+      if(wn.length){
+        sh+=`<div class="shift-section-label">SERVİS</div>`;
+        wn.forEach(([u,n])=>sh+=`<div class="shift-tag ward">${u}:${shortName(n)}</div>`);
+      }
+    }
+    h+=`<div class="cal-day ${isWE?'weekend':''}" onclick="openDay('${ds}')">
+      <div class="day-num">${day}</div><div class="shift-names">${sh}</div></div>`;
+  }
+  g.innerHTML=h;
+}
+
+function prevMonth(){calM--;if(calM<0){calM=11;calY--}renderCal()}
+function nextMonth(){calM++;if(calM>11){calM=0;calY++}renderCal()}
+
+// ===== DAY MODAL =====
+function openDay(ds){
+  const m=document.getElementById('day-modal'),d=new Date(ds);
+  document.getElementById('dm-title').textContent=`${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()} — ${DN[d.getDay()]}`;
+  const dd=schedule[ds]||{er:[],ward:{},manual:[]};
+  let h='';
+
+  h+=`<div class="section-title" style="color:var(--er-color)"><i class="ph ph-first-aid"></i> Acilciler (${(dd.er||[]).length}/2)</div>`;
+  if(dd.er&&dd.er.length){
+    h+='<ul class="day-detail-list">';
+    dd.er.forEach((n,i)=>{const doc=doctors.find(x=>x.name===n);
+      h+=`<li><span><strong>${n}</strong> ${doc?'<span class="badge badge-service">S'+doc.service+'</span>':''}</span>
+        <button class="btn btn-danger btn-sm" onclick="rmER('${ds}',${i})">Çıkar</button></li>`;});
+    h+='</ul>';
+  }else h+='<p style="color:var(--text-muted);font-size:0.85rem">Atanmamış</p>';
+
+  h+=`<div class="section-title" style="color:var(--ward-color)"><i class="ph ph-hospital"></i> Servisçiler</div><ul class="day-detail-list">`;
+  for(const[uk,uv]of Object.entries(UNITS)){
+    const n=dd.ward?dd.ward[uk]:null;const doc=n?doctors.find(x=>x.name===n):null;
+    h+=`<li><span><span class="unit-label unit-${uk.toLowerCase()}">${uk}</span> ${n?`<strong>${n}</strong> <span class="badge badge-service">S${doc?.service||'?'}</span>`:'<em style="color:var(--text-muted)">Boş</em>'}</span>
+      ${n?`<button class="btn btn-danger btn-sm" onclick="rmWard('${ds}','${uk}')">Çıkar</button>`:''}</li>`;
+  }
+  h+='</ul>';
+
+  // Manual add
+  h+=`<div class="section-title">Manuel Atama</div>`;
+  const allA=new Set([...(dd.er||[]),...Object.values(dd.ward||{}).filter(Boolean)]);
+  const erMin=+document.getElementById('rule-er-min')?.value||6;
+
+  if((dd.er||[]).length<2){
+    const avER=doctors.filter(d=>d.status==='active'&&d.seniority>=erMin&&!allA.has(d.name));
+    if(avER.length) h+=`<div style="margin-bottom:12px"><label style="font-size:0.75rem;font-weight:600;color:var(--er-color)">Acilci Ekle</label>
+      <div style="display:flex;gap:8px;margin-top:4px"><select id="m-er" style="flex:1">${avER.map(d=>`<option value="${d.name}">${d.name} (S${d.service})</option>`).join('')}</select>
+      <button class="btn btn-sm" style="background:var(--er-color);color:white" onclick="addER('${ds}')">Ekle</button></div></div>`;
+  }
+  for(const[uk,uv]of Object.entries(UNITS)){
+    if(dd.ward&&dd.ward[uk])continue;
+    const avW=doctors.filter(d=>d.status==='active'&&getUnit(d.service)===uk&&!allA.has(d.name));
+    if(avW.length) h+=`<div style="margin-bottom:8px"><label style="font-size:0.75rem;font-weight:600;color:${uv.c}">${uv.label}</label>
+      <div style="display:flex;gap:8px;margin-top:4px"><select id="m-w-${uk}" style="flex:1">${avW.map(d=>`<option value="${d.name}">${d.name} (S${d.service})</option>`).join('')}</select>
+      <button class="btn btn-sm" style="background:${uv.c};color:white" onclick="addWard('${ds}','${uk}')">Ekle</button></div></div>`;
+  }
+
+  document.getElementById('dm-body').innerHTML=h;
+  m.classList.add('show');
+}
+function rmER(ds,i){if(!schedule[ds])return;schedule[ds].er.splice(i,1);save();renderCal();openDay(ds)}
+function rmWard(ds,uk){if(!schedule[ds])return;schedule[ds].ward[uk]=null;save();renderCal();openDay(ds)}
+function addER(ds){
+  const n=document.getElementById('m-er').value;if(!n)return;
+  if(!schedule[ds])schedule[ds]={er:[],ward:{},manual:[]};
+  schedule[ds].er.push(n);save();renderCal();openDay(ds);toast(n+' acilci eklendi');
+}
+function addWard(ds,uk){
+  const n=document.getElementById('m-w-'+uk).value;if(!n)return;
+  if(!schedule[ds])schedule[ds]={er:[],ward:{},manual:[]};
+  if(!schedule[ds].ward)schedule[ds].ward={};
+  schedule[ds].ward[uk]=n;save();renderCal();openDay(ds);toast(n+' servisçi eklendi');
+}
+
+// ===== STATS =====
+function renderStats(){
+  const g=document.getElementById('stats-grid');
+  document.getElementById('stats-label').textContent=MO[calM]+' '+calY;
+  const days=new Date(calY,calM+1,0).getDate();
+  const st={};
+  for(let day=1;day<=days;day++){
+    const ds=fmtDate(calY,calM,day),dd=schedule[ds];if(!dd)continue;
+    const dow=new Date(calY,calM,day).getDay(),isWE=dow===0||dow===6;
+    const add=(n,t)=>{if(!n)return;if(!st[n])st[n]={total:0,er:0,ward:0,we:0,wd:0};st[n].total++;st[n][t]++;st[n][isWE?'we':'wd']++};
+    (dd.er||[]).forEach(n=>add(n,'er'));
+    Object.values(dd.ward||{}).forEach(n=>add(n,'ward'));
+  }
+  const en=Object.entries(st).sort((a,b)=>b[1].total-a[1].total);
+  if(!en.length){g.innerHTML='<div class="empty-state"><div class="icon"><i class="ph ph-chart-bar" style="font-size:2.5rem"></i></div><p>Veri yok.</p></div>';return}
+  const mx=Math.max(...en.map(e=>e[1].total));
+  const mn=Math.min(...en.map(e=>e[1].total));
+  const avg=(en.reduce((s,e)=>s+e[1].total,0)/en.length).toFixed(1);
+  const fairness=mx-mn<=2?'<i class="ph ph-check-circle" style="color:var(--success)"></i> Dengeli':'<i class="ph ph-warning" style="color:var(--accent)"></i> Fark: '+(mx-mn);
+
+  let html=`<div style="grid-column:1/-1;padding:16px;background:var(--primary-light);border-radius:var(--radius-sm);border:1px solid var(--primary);display:flex;gap:24px;flex-wrap:wrap;align-items:center">
+    <div><span style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase">Ortalama</span><div style="font-family:'JetBrains Mono';font-size:1.2rem;font-weight:700;color:var(--primary)">${avg} nöbet</div></div>
+    <div><span style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase">Min / Max</span><div style="font-family:'JetBrains Mono';font-size:1.2rem;font-weight:700;color:var(--primary)">${mn} / ${mx}</div></div>
+    <div><span style="font-size:0.75rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase">Dağılım</span><div style="font-size:1rem;font-weight:700">${fairness}</div></div>
+  </div>`;
+
+  html+=en.map(([n,s])=>{
+    const doc=doctors.find(d=>d.name===n);const sv=doc?doc.service:'?';const u=doc?getUnit(doc.service):'?';
+    const isHigh=s.total===mx&&mx>mn+1;const isLow=s.total===mn&&mx>mn+1;
+    return `<div class="stat-card" ${isHigh?'style="border-color:var(--accent)"':''} ${isLow?'style="border-color:var(--primary)"':''}>
+      <div class="name">${n} <span class="badge badge-service">S${sv}</span> <span class="unit-label unit-${(u||'a').toLowerCase()}">${u}</span> ${isHigh?'<span style="color:var(--accent);font-size:0.72rem"><i class="ph ph-arrow-up"></i> en çok</span>':''} ${isLow?'<span style="color:var(--primary);font-size:0.72rem"><i class="ph ph-arrow-down"></i> en az</span>':''}</div>
+      <div class="count">${s.total} nöbet</div>
+      <div class="detail">Acil: ${s.er} · Servis: ${s.ward} · H.içi: ${s.wd} · H.sonu: ${s.we}</div>
+      <div style="margin-top:8px;height:6px;background:var(--border-light);border-radius:3px;overflow:hidden">
+        <div style="height:100%;width:${s.total/mx*100}%;background:${isHigh?'var(--accent)':'var(--primary)'};border-radius:3px"></div>
+      </div></div>`}).join('');
+  g.innerHTML=html;
+}
+
+// ===== IO =====
+function exportDoctorsJSON(){download(JSON.stringify({doctors,preAssigns},null,2),'doktorlar.json');toast('Doktor listesi indirildi')}
+function exportAllJSON(){download(JSON.stringify({doctors,preAssigns,schedule},null,2),'nobet-tum-veri.json');toast('Tüm veri indirildi')}
+function exportMonthJSON(){
+  const days=new Date(calY,calM+1,0).getDate(),ms={};
+  for(let d=1;d<=days;d++){const ds=fmtDate(calY,calM,d);ms[ds]=schedule[ds]||{}}
+  download(JSON.stringify({ay:MO[calM],yil:calY,cizelge:ms},null,2),`nobet-${calY}-${String(calM+1).padStart(2,'0')}.json`);toast('Aylık çizelge indirildi');
+}
+function importData(ev){
+  const f=ev.target.files[0];if(!f)return;
+  const r=new FileReader();r.onload=e=>{try{const d=JSON.parse(e.target.result);
+    if(d.doctors){doctors=d.doctors;if(d.schedule)schedule=d.schedule;if(d.preAssigns)preAssigns=d.preAssigns;save();render();toast('İçe aktarıldı')}
+  }catch(err){toast('Geçersiz dosya')}};r.readAsText(f);ev.target.value='';
+}
+function download(data,fn){const b=new Blob([data],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;a.click();URL.revokeObjectURL(u)}
+
+// ===== MOCK & CLEAR =====
+function loadMock(){
+  if(doctors.length&&!confirm('Mevcut veriler silinecek. Devam?'))return;
+  const now=new Date(),cm=now.getMonth(),cy=now.getFullYear();
+  const fmd=(m,d)=>fmtDate(cy,cm,d);
+
+  doctors=[
+    // ===== Birim A — Servis 1 (8 aktif) =====
+    {name:'Dr. Ahmet Yıldırım',service:1,seniority:42,status:'active',blocked:[{date:fmd(cm,14),reason:'Doğum günü'}]},
+    {name:'Dr. Elif Korkmaz',service:1,seniority:36,status:'active',blocked:[]},
+    {name:'Dr. Mehmet Arslan',service:1,seniority:28,status:'active',blocked:[]},
+    {name:'Dr. Selin Demir',service:1,seniority:18,status:'active',blocked:[]},
+    {name:'Dr. Okan Tunç',service:1,seniority:12,status:'active',blocked:[]},
+    {name:'Dr. Berna Güler',service:1,seniority:8,status:'active',blocked:[]},
+    {name:'Dr. Canan Ak',service:1,seniority:6,status:'active',blocked:[]},
+    {name:'Dr. Tarık Esen',service:1,seniority:4,status:'active',blocked:[]},
+    // ===== Birim A — Servis 2 (7 aktif) =====
+    {name:'Dr. Zeynep Aydın',service:2,seniority:44,status:'active',blocked:[{date:fmd(cm,20),reason:'Düğün'},{date:fmd(cm,21),reason:'Düğün'}]},
+    {name:'Dr. Can Öztürk',service:2,seniority:30,status:'active',blocked:[]},
+    {name:'Dr. Derya Kılınç',service:2,seniority:22,status:'active',blocked:[]},
+    {name:'Dr. Murat Çelik',service:2,seniority:14,status:'active',blocked:[{date:fmd(cm,28),reason:'Sınav'}]},
+    {name:'Dr. İrem Sarı',service:2,seniority:10,status:'active',blocked:[]},
+    {name:'Dr. Taner Işık',service:2,seniority:7,status:'active',blocked:[]},
+    {name:'Dr. Necla Erdem',service:2,seniority:3,status:'active',blocked:[]},
+
+    // ===== Birim B — Servis 3 (7 aktif) =====
+    {name:'Dr. Ayşe Çelik',service:3,seniority:40,status:'active',blocked:[]},
+    {name:'Dr. Burak Kaya',service:3,seniority:32,status:'active',blocked:[{date:fmd(cm,10),reason:'Nişan'}]},
+    {name:'Dr. Deniz Şahin',service:3,seniority:24,status:'active',blocked:[]},
+    {name:'Dr. Gamze Yıldız',service:3,seniority:16,status:'active',blocked:[]},
+    {name:'Dr. Tolga Avcı',service:3,seniority:10,status:'active',blocked:[]},
+    {name:'Dr. Ceren Özdemir',service:3,seniority:7,status:'active',blocked:[]},
+    {name:'Dr. Hasan Kara',service:3,seniority:3,status:'active',blocked:[]},
+    // ===== Birim B — Servis 4 (8 aktif) =====
+    {name:'Dr. Fatma Erdoğan',service:4,seniority:38,status:'active',blocked:[]},
+    {name:'Dr. Emre Polat',service:4,seniority:26,status:'active',blocked:[{date:fmd(cm,1),reason:'Yılbaşı tatili'}]},
+    {name:'Dr. Gizem Aksoy',service:4,seniority:18,status:'active',blocked:[]},
+    {name:'Dr. Onur Demirtaş',service:4,seniority:14,status:'active',blocked:[]},
+    {name:'Dr. Sibel Kurt',service:4,seniority:10,status:'active',blocked:[]},
+    {name:'Dr. Yiğit Koçak',service:4,seniority:8,status:'active',blocked:[]},
+    {name:'Dr. Rabia Çınar',service:4,seniority:34,status:'active',blocked:[]},
+    {name:'Dr. Koray Tan',service:4,seniority:6,status:'active',blocked:[]},
+
+    // ===== Birim C — Servis 5 (8 aktif) =====
+    {name:'Dr. Merve Koç',service:5,seniority:36,status:'active',blocked:[]},
+    {name:'Dr. Oğuz Yalçın',service:5,seniority:28,status:'active',blocked:[{date:fmd(cm,5),reason:'Tatil'},{date:fmd(cm,6),reason:'Tatil'},{date:fmd(cm,7),reason:'Tatil'}]},
+    {name:'Dr. Pınar Çetin',service:5,seniority:20,status:'active',blocked:[]},
+    {name:'Dr. Barış Aslan',service:5,seniority:14,status:'active',blocked:[]},
+    {name:'Dr. Melis Doğan',service:5,seniority:10,status:'active',blocked:[]},
+    {name:'Dr. Cem Taşkın',service:5,seniority:7,status:'active',blocked:[]},
+    {name:'Dr. Filiz Ergün',service:5,seniority:42,status:'active',blocked:[{date:fmd(cm,15),reason:'Kongre'}]},
+    {name:'Dr. Aslı Demir',service:5,seniority:5,status:'active',blocked:[]},
+    // ===== Birim C — Servis 6 (7 aktif) =====
+    {name:'Dr. Serkan Özkan',service:6,seniority:40,status:'active',blocked:[]},
+    {name:'Dr. Tuğba Güneş',service:6,seniority:30,status:'active',blocked:[]},
+    {name:'Dr. Ufuk Karaca',service:6,seniority:16,status:'active',blocked:[]},
+    {name:'Dr. Ebru Yılmaz',service:6,seniority:22,status:'active',blocked:[{date:fmd(cm,12),reason:'Doğum günü'}]},
+    {name:'Dr. Kaan Özer',service:6,seniority:12,status:'active',blocked:[]},
+    {name:'Dr. Nilgün Ateş',service:6,seniority:8,status:'active',blocked:[]},
+    {name:'Dr. Levent Çakır',service:6,seniority:34,status:'active',blocked:[]},
+
+    // ===== Birim D — Servis 7 (8 aktif) =====
+    {name:'Dr. Kerem Başaran',service:7,seniority:38,status:'active',blocked:[]},
+    {name:'Dr. Nazlı Akar',service:7,seniority:28,status:'active',blocked:[]},
+    {name:'Dr. Yasemin Kılıç',service:7,seniority:20,status:'active',blocked:[]},
+    {name:'Dr. Erhan Toprak',service:7,seniority:14,status:'active',blocked:[{date:fmd(cm,22),reason:'Aile ziyareti'},{date:fmd(cm,23),reason:'Aile ziyareti'}]},
+    {name:'Dr. Seda Kaplan',service:7,seniority:10,status:'active',blocked:[]},
+    {name:'Dr. Furkan Koç',service:7,seniority:6,status:'active',blocked:[]},
+    {name:'Dr. Aysel Dağ',service:7,seniority:44,status:'active',blocked:[]},
+    {name:'Dr. Oğuzhan Bal',service:7,seniority:8,status:'active',blocked:[]},
+    // ===== Birim D — Servis 8 (7 aktif) =====
+    {name:'Dr. Bilge Hanım',service:8,seniority:14,status:'active',blocked:[{date:fmd(cm,25),reason:'Yıldönümü'}]},
+    {name:'Dr. Volkan Şen',service:8,seniority:40,status:'active',blocked:[]},
+    {name:'Dr. Ali Cengiz',service:8,seniority:4,status:'active',blocked:[]},
+    {name:'Dr. Elif Yüksel',service:8,seniority:24,status:'active',blocked:[]},
+    {name:'Dr. Hüseyin Koray',service:8,seniority:32,status:'active',blocked:[{date:fmd(cm,18),reason:'Konferans'}]},
+    {name:'Dr. Neslihan Çam',service:8,seniority:10,status:'active',blocked:[]},
+    {name:'Dr. Selim Arda',service:8,seniority:7,status:'active',blocked:[]},
+  ];
+
+  // Demo ön atamalar
+  preAssigns=[
+    {name:'Dr. Zeynep Aydın',date:fmd(cm,3),role:'er'},
+    {name:'Dr. Fatma Erdoğan',date:fmd(cm,3),role:'er'},
+    {name:'Dr. Kerem Başaran',date:fmd(cm,8),role:'ward'},
+    {name:'Dr. Ayşe Çelik',date:fmd(cm,8),role:'ward'},
+    {name:'Dr. Serkan Özkan',date:fmd(cm,12),role:'er'},
+    {name:'Dr. Volkan Şen',date:fmd(cm,16),role:'er'},
+    {name:'Dr. Ahmet Yıldırım',date:fmd(cm,19),role:'ward'},
+    {name:'Dr. Aysel Dağ',date:fmd(cm,24),role:'er'},
+  ];
+
+  sortDocs();schedule={};save();render();renderStats();
+  toast('60 doktor + 8 ön atama yüklendi!');
+}
+
+function clearAll(){
+  if(!confirm('Tüm doktorlar, çizelge ve ön atamalar silinecek. Emin misiniz?'))return;
+  doctors=[];schedule={};preAssigns=[];save();render();renderCal();renderStats();
+  toast('Tüm veriler silindi');
+}
+
+init();
+</script>
+</body>
+</html>
